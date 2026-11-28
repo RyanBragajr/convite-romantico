@@ -89,6 +89,7 @@ Tudo que aparece na tela fica em **[`js/config.js`](js/config.js)**. Não precis
 | Só uma escolha em vez de várias | `multiplo: false` |
 | Desligar uma tela inteira | `ativa: false` |
 | Mensagem que chega no WhatsApp | `final.mensagem` |
+| Crédito no rodapé | `credito` (se reaproveitar, mantém os créditos 🙏) |
 
 **Foto ou GIF no lugar do emoji:** coloque o arquivo em `img/` e preencha `imagem: "img/arquivo.gif"` na tela que quiser.
 
@@ -136,7 +137,15 @@ convite-romantico/
 
 Feito a partir da engenharia reversa de 8 vídeos do TikTok no estilo *"POV: dei uma chance pro cara de TI e ele me mandou isso"*, adaptado pro português e com as ideias que mais funcionaram de cada um: o "Não" que foge, provocações que mudam, etapas com progresso em corações, resumo final e chuva de corações.
 
+---
+
+## 📜 Créditos
+
+Criado por **Braguinha** ([@RyanBragajr](https://github.com/RyanBragajr)).
+
+Quer usar pra chamar alguém pra sair? Pode e deve 😄 Só **mantenha os créditos**: o rodapé *"feito com 💖 por Braguinha"* no site e o arquivo [LICENSE](LICENSE). E se der certo, me conta! 💌
+
 <div align="center">
 <br>
-Feito com 💖 por <b>Braguinha</b>
+Feito com 💖 por <a href="https://github.com/RyanBragajr"><b>Braguinha</b></a>
 </div>

@@ -431,6 +431,29 @@ body {
   color: var(--texto-suave);
 }
 
+/* ---------- crédito no rodapé ---------- */
+.credito {
+  font-size: .82rem;
+  color: var(--texto-suave);
+  text-align: center;
+}
+.credito[hidden] { display: none; }
+.credito a {
+  display: inline-block;
+  padding: 6px 12px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: color .2s, background-color .2s;
+}
+.credito a:hover,
+.credito a:focus-visible {
+  color: var(--rosa);
+  background: rgba(255, 255, 255, .7);
+  outline: none;
+}
+
 /* ---------- efeitos ---------- */
 .estouro,
 .chuva {

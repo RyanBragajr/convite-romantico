@@ -34,6 +34,13 @@ window.CONFIG = {
   // Título da aba do navegador
   tituloAba: "Tenho uma pergunta pra você 💌",
 
+  // Crédito que aparece embaixo do card em todas as telas.
+  // Se você reaproveitar este projeto, mantenha o crédito 🙏
+  credito: {
+    texto: "feito com 💖 por Braguinha",
+    link: "https://github.com/RyanBragajr",
+  },
+
   // ---- Cores --------------------------------------------------------
   cores: {
     principal: "#e8457a", // botões, títulos, corações

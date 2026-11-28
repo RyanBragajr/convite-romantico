@@ -669,8 +669,18 @@
     $('meta[name="theme-color"]')?.setAttribute("content", c.fundo || "#fff5f8");
   }
 
+  function mostrarCredito() {
+    const cr = C.credito;
+    const el = $("#credito");
+    if (!el || !cr?.texto) return;
+    const texto = esc(preencher(cr.texto));
+    el.innerHTML = cr.link ? `<a href="${esc(cr.link)}" target="_blank" rel="noopener">${texto}</a>` : texto;
+    el.hidden = false;
+  }
+
   if (C.tituloAba) document.title = C.tituloAba;
   aplicarCores();
+  mostrarCredito();
   coracoesDeFundo();
   irPara(0);
 })();
