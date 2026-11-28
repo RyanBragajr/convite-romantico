@@ -1,0 +1,478 @@
+/* =====================================================================
+   Convite pra sair: estilos
+   As cores principais vêm do config.js (CONFIG.cores) e são aplicadas
+   nas variáveis abaixo quando a página abre.
+   ===================================================================== */
+
+:root {
+  --rosa: #e8457a;
+  --rosa-clara: #ffd6e3;
+  --fundo: #fff5f8;
+  --texto: #4a2b38;
+
+  --rosa-escura: color-mix(in srgb, var(--rosa) 80%, black);
+  --texto-suave: color-mix(in srgb, var(--texto) 62%, white);
+  --borda: color-mix(in srgb, var(--rosa-clara) 70%, white);
+  --superficie: color-mix(in srgb, var(--fundo) 55%, white);
+  --selecionado: color-mix(in srgb, var(--rosa) 8%, white);
+  --card: #ffffff;
+
+  --sombra: 0 24px 60px -24px color-mix(in srgb, var(--rosa) 45%, transparent),
+            0 4px 14px color-mix(in srgb, var(--rosa) 8%, transparent);
+  --raio: 28px;
+  --fonte-titulo: "Fraunces", Georgia, "Times New Roman", serif;
+  --fonte-texto: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  font-family: var(--fonte-texto);
+  color: var(--texto);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, var(--rosa-clara), transparent 60%),
+    radial-gradient(900px 500px at 110% 110%, var(--rosa-clara), transparent 55%),
+    var(--fundo);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- corações de fundo ---------- */
+.coracoes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.coracoes span {
+  position: absolute;
+  bottom: -40px;
+  color: var(--rosa);
+  animation: subir linear infinite;
+  will-change: transform;
+}
+@keyframes subir {
+  from { transform: translate3d(0, 0, 0) rotate(-10deg); }
+  to   { transform: translate3d(var(--deriva, 0px), -115vh, 0) rotate(20deg); }
+}
+
+/* ---------- palco e card ---------- */
+.palco {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 460px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.progresso {
+  display: flex;
+  gap: 8px;
+  font-size: 18px;
+  line-height: 1;
+}
+.progresso[hidden] { display: none; }
+.progresso span {
+  color: color-mix(in srgb, var(--rosa-clara) 80%, #ddd);
+  transition: color .3s;
+}
+.progresso span.cheio { color: var(--rosa); }
+.progresso span.novo { animation: pulsar .5s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes pulsar {
+  0% { transform: scale(.6); }
+  60% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 40px 28px 28px;
+  text-align: center;
+}
+
+.midia-emoji {
+  font-size: 64px;
+  line-height: 1;
+  margin: 0 auto 14px;
+  display: inline-block;
+  animation: flutuar 3.2s ease-in-out infinite;
+}
+.midia-img {
+  display: block;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 22px;
+  margin: 0 auto 16px;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .35);
+}
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+.etiqueta {
+  margin: 0 0 8px;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--rosa);
+  opacity: .85;
+}
+
+.titulo {
+  margin: 0 0 10px;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 7vw, 2.35rem);
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  color: var(--rosa);
+  text-wrap: balance;
+}
+
+.texto {
+  margin: 0 0 24px;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+  text-wrap: pretty;
+}
+
+.provocacao {
+  min-height: 1.5em;
+  margin: -14px 0 18px;
+  font-weight: 700;
+  color: var(--rosa);
+}
+.provocacao.troca { animation: aparecer .35s ease-out; }
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- botões ---------- */
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  min-height: 56px;
+}
+
+.botao {
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.05rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 28px;
+  min-height: 50px;
+  cursor: pointer;
+  transition: background-color .2s, box-shadow .2s, transform .15s, opacity .2s;
+  touch-action: manipulation;
+}
+.botao:active { transform: scale(.97); }
+.botao:focus-visible,
+.opcao-card:focus-visible,
+.opcao-periodo:focus-visible,
+.link:focus-visible,
+.voltar:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--rosa) 45%, transparent);
+  outline-offset: 3px;
+}
+
+.botao-principal {
+  background: var(--rosa);
+  color: #fff;
+  box-shadow: 0 10px 22px -10px var(--rosa);
+}
+.botao-principal:hover { background: var(--rosa-escura); }
+.botao-principal:disabled {
+  background: color-mix(in srgb, var(--rosa) 35%, white);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.botao-secundario {
+  background: color-mix(in srgb, var(--rosa-clara) 45%, white);
+  color: var(--texto);
+}
+.botao-secundario:hover { background: color-mix(in srgb, var(--rosa-clara) 75%, white); }
+
+/* o "Sim" cresce de verdade (fonte + espaçamento), então o card cresce junto */
+.botao-sim {
+  font-size: calc(1.05rem * var(--escala, 1));
+  padding: .8em 1.6em;
+  transition: font-size .3s cubic-bezier(.34, 1.56, .64, 1), padding .3s, background-color .2s, box-shadow .2s;
+}
+
+/* o "Não" vira position: fixed quando começa a fugir */
+.botao-nao.fugindo {
+  position: fixed;
+  z-index: 50;
+  margin: 0;
+  white-space: nowrap;
+  transition: left .28s cubic-bezier(.2, .8, .2, 1), top .28s cubic-bezier(.2, .8, .2, 1), opacity .3s, transform .3s;
+}
+/* cansou de fugir: fica pequenininho no canto inferior direito */
+.botao-nao.cansado {
+  font-size: .74rem;
+  font-weight: 700;
+  min-height: 0;
+  padding: 7px 13px;
+  color: var(--texto-suave);
+  background: rgba(255, 255, 255, .85);
+  border: 1px solid var(--borda);
+  box-shadow: 0 4px 12px -6px rgba(0, 0, 0, .2);
+  opacity: .85;
+}
+.botao-nao.cansado:hover { opacity: 1; }
+
+.voltar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font: inherit;
+  font-weight: 700;
+  font-size: .9rem;
+  color: var(--texto-suave);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.voltar:hover { background: var(--superficie); color: var(--texto); }
+
+.link {
+  font: inherit;
+  font-size: .88rem;
+  color: var(--texto-suave);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  margin-top: 6px;
+  padding: 8px;
+}
+.link:hover { color: var(--rosa); }
+
+/* ---------- campos (dia e hora) ---------- */
+.campo { text-align: left; margin-bottom: 18px; }
+.campo > label,
+.campo > .rotulo-campo {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 800;
+  font-size: .92rem;
+}
+
+.campo input[type="date"],
+.campo input[type="time"] {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 2px solid var(--borda);
+  border-radius: 16px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.campo input[type="date"]:focus,
+.campo input[type="time"]:focus {
+  outline: none;
+  border-color: var(--rosa);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rosa) 15%, transparent);
+}
+
+/* períodos: De manhã / À tarde / À noite / Tanto faz */
+.periodos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.opcao-periodo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 2px solid var(--borda);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+.opcao-periodo span { font-size: 1.2rem; line-height: 1; }
+.opcao-periodo:hover { border-color: color-mix(in srgb, var(--rosa) 40%, white); }
+.opcao-periodo[aria-pressed="true"] { border-color: var(--rosa); background: var(--selecionado); }
+
+.rotulo-exato {
+  display: block;
+  margin: 14px 0 8px;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+/* ---------- grade de opções (programa / comida) ---------- */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.opcao-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 88px;
+  padding: 12px 6px 10px;
+  font: inherit;
+  font-weight: 700;
+  font-size: .86rem;
+  line-height: 1.15;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 2px solid var(--borda);
+  border-radius: 18px;
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s, transform .15s, box-shadow .2s;
+}
+.opcao-card .emoji { font-size: 1.9rem; line-height: 1; }
+.opcao-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--rosa) 40%, white); }
+.opcao-card[aria-pressed="true"] {
+  border-color: var(--rosa);
+  background: var(--selecionado);
+  box-shadow: 0 8px 18px -12px var(--rosa);
+}
+.opcao-card::after {
+  content: "✓";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--rosa);
+  border-radius: 50%;
+  scale: 0;
+  transition: scale .25s cubic-bezier(.34, 1.56, .64, 1);
+}
+.opcao-card[aria-pressed="true"]::after { scale: 1; }
+
+/* ---------- final ---------- */
+.resumo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0 0 22px;
+  text-align: left;
+}
+.resumo .item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+}
+.resumo .item.largo { grid-column: 1 / -1; }
+.resumo .icone { font-size: 1.3rem; line-height: 1.2; }
+.resumo .rotulo {
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--rosa);
+}
+.resumo .valor { font-weight: 700; line-height: 1.3; }
+
+.ps {
+  margin: 18px 0 0;
+  font-size: .86rem;
+  font-style: italic;
+  color: var(--texto-suave);
+}
+
+/* ---------- efeitos ---------- */
+.estouro,
+.chuva {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 100;
+  max-width: calc(100% - 32px);
+  padding: 12px 20px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--texto);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .4);
+  opacity: 0;
+  transform: translate(-50%, 20px);
+  transition: opacity .25s, transform .25s;
+  pointer-events: none;
+  text-align: center;
+}
+.aviso.visivel { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- celular ---------- */
+@media (max-width: 420px) {
+  .card { padding: 40px 18px 22px; border-radius: 24px; }
+  .midia-emoji { font-size: 56px; }
+  .grade { gap: 8px; }
+  .opcao-card { min-height: 82px; font-size: .8rem; }
+  .opcao-card .emoji { font-size: 1.7rem; }
+  .resumo { grid-template-columns: 1fr; }
+}
+
+/* ---------- quem prefere menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .coracoes span { animation: none; bottom: auto; top: var(--y, 50%); }
+  .midia-emoji { animation: none; }
+  .botao-nao.fugindo { transition: none; }
+}
