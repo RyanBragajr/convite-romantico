@@ -312,6 +312,7 @@
       <div class="botoes">
         ${t.botaoWhats ? `<button type="button" class="botao botao-principal" data-acao="whats">${esc(t.botaoWhats)}</button>` : ""}
         ${t.botaoCopiar ? `<button type="button" class="botao botao-secundario" data-acao="copiar">${esc(t.botaoCopiar)}</button>` : ""}
+        ${linkInstagram() && C.instagram?.botao ? `<a class="botao botao-secundario" href="${esc(linkInstagram())}" target="_blank" rel="noopener">${esc(C.instagram.botao)}</a>` : ""}
       </div>
       ${t.ps ? `<p class="ps">${esc(t.ps)}</p>` : ""}
       ${t.mudarPlano ? `<button type="button" class="link" data-acao="mudar">${esc(t.mudarPlano)}</button>` : ""}`;
@@ -572,6 +573,12 @@
     window.open(url, "_blank", "noopener");
   }
 
+  // link do perfil no Instagram (config.instagram.usuario); "" se não tiver
+  const linkInstagram = () => {
+    const usuario = String(C.instagram?.usuario || "").replace(/^@/, "").trim();
+    return usuario ? `https://www.instagram.com/${encodeURIComponent(usuario)}/` : "";
+  };
+
   async function copiarPlano() {
     const texto = mensagem();
     try {
@@ -763,8 +770,11 @@
     const el = $("#credito");
     if (!el || !cr?.texto) return;
     const texto = esc(preencher(cr.texto));
+    const insta = linkInstagram();
+    const arroba = String(C.instagram?.usuario || "").replace(/^@/, "").trim();
     el.innerHTML =
       (cr.link ? `<a href="${esc(cr.link)}" target="_blank" rel="noopener">${texto}</a>` : texto) +
+      (insta ? `<span class="sep" aria-hidden="true">·</span><a href="${esc(insta)}" target="_blank" rel="noopener">📸 @${esc(arroba)}</a>` : "") +
       (cr.direitos ? `<small class="direitos">${esc(cr.direitos)}</small>` : "");
     el.hidden = false;
   }

@@ -45,6 +45,9 @@ window.CONFIG = {
     direitos: "© 2026 Braguinha · todos os direitos reservados",
   },
 
+  // Seu Instagram (aparece no rodapé e no final). "" esconde.
+  instagram: { usuario: "ryan.bragajr", botao: "Me chama no Insta 📸" },
+
   // ---- Cores --------------------------------------------------------
   cores: {
     principal: "#e8457a", // botões, títulos, corações
@@ -175,7 +178,7 @@ window.CONFIG = {
       { emoji: "🏋️", nome: "Academia" },
       { emoji: "🖼️", nome: "Exposição" },
       { emoji: "🎮", nome: "Jogar" },
-      { emoji: "🌅", nome: "Pôr do sol" },
+      { emoji: "🏖️", nome: "Praia" },
       { emoji: "🤝", nome: "Decidimos juntos" },
     ],
     botao: "É isso →",
@@ -195,9 +198,12 @@ window.CONFIG = {
       { emoji: "🍔", nome: "Hambúrguer" },
       { emoji: "🍝", nome: "Massa" },
       { emoji: "🌮", nome: "Mexicano" },
-      { emoji: "🍜", nome: "Ramen" },
+      { emoji: "🍜", nome: "Lamen" },
       { emoji: "🥩", nome: "Churrasco" },
+      { emoji: "🫕", nome: "Fondue" },
+      { emoji: "☕", nome: "Café" },
       { emoji: "🍧", nome: "Açaí" },
+      { emoji: "🍦", nome: "Sorvete" },
       { emoji: "🧁", nome: "Docinhos" },
     ],
     botao: "Bora comer →",

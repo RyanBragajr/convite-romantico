@@ -255,6 +255,14 @@ body {
 }
 .botao-secundario:hover { background: var(--secundario-hover); }
 
+/* link com cara de botão (ex.: Instagram) */
+a.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
 /* o "Sim" cresce de verdade (fonte + espaçamento), então o card cresce junto */
 .botao-sim {
   font-size: calc(1.05rem * var(--escala, 1));
@@ -483,6 +491,7 @@ body {
   border-radius: 999px;
   transition: color .2s, background-color .2s;
 }
+.credito .sep { opacity: .6; }
 .credito .direitos {
   display: block;
   margin-top: 2px;
