@@ -49,6 +49,17 @@ window.CONFIG = {
     texto: "#4a2b38",     // texto principal
   },
 
+  // ---- Tema claro / escuro ------------------------------------------
+  tema: {
+    padrao: "auto",   // "auto" = segue o celular da pessoa | "claro" | "escuro"
+    botao: true,      // mostra o botão 🌙/☀️ no canto de cima pra trocar
+    escuro: {         // cores só do modo escuro (o rosa principal é o mesmo)
+      fundo: "#1f181c",   // fundo da página
+      card: "#151013",    // fundo do card
+      texto: "#f7e8ee",   // texto principal
+    },
+  },
+
   // ---- 1. Abertura (envelope) ---------------------------------------
   abertura: {
     ativa: true,

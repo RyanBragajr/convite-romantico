@@ -80,6 +80,7 @@ Tudo que aparece na tela fica em **[`js/config.js`](js/config.js)**. Não precis
 | Nome da pessoa (opcional, vazio = sem nome) | `paraQuem` |
 | Número de WhatsApp fixo (opcional) | `whatsapp`, com DDI+DDD só números, ex.: `5511987654321` |
 | Cores | `cores` |
+| Modo claro/escuro e o botão 🌙/☀️ | `tema.padrao` (`"auto"` segue o celular, `"claro"` ou `"escuro"`), `tema.botao`, cores do escuro em `tema.escuro` |
 | Textos de qualquer tela | `titulo`, `texto`, `botao` dentro de cada tela |
 | Frases do "Não" e provocações | `pergunta.frasesNao`, `pergunta.provocacoes` |
 | Quando o "Não" cansa e vai pro cantinho | `pergunta.cansaDepoisDe` (0 = foge pra sempre) |

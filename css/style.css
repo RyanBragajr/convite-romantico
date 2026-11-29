@@ -17,13 +17,48 @@
   --selecionado: color-mix(in srgb, var(--rosa) 8%, white);
   --card: #ffffff;
 
+  --borda-hover: color-mix(in srgb, var(--rosa) 40%, white);
+  --brilho: var(--rosa-clara);
+  --coracao-vazio: color-mix(in srgb, var(--rosa-clara) 80%, #ddd);
+  --desabilitado: color-mix(in srgb, var(--rosa) 35%, white);
+  --secundario: color-mix(in srgb, var(--rosa-clara) 45%, white);
+  --secundario-hover: color-mix(in srgb, var(--rosa-clara) 75%, white);
+  --vidro: rgba(255, 255, 255, .85);
+
   --sombra: 0 24px 60px -24px color-mix(in srgb, var(--rosa) 45%, transparent),
             0 4px 14px color-mix(in srgb, var(--rosa) 8%, transparent);
   --raio: 28px;
   --fonte-titulo: "Fraunces", Georgia, "Times New Roman", serif;
   --fonte-texto: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  color-scheme: light;
+  /* "only light" impede o navegador de escurecer a página por conta própria */
+  color-scheme: only light;
+}
+
+/* ---------- modo escuro ----------
+   O index.html coloca data-tema="escuro" no <html> (pelo botão ou pelo
+   tema do celular). Fundo, card e texto podem ser trocados no config.js. */
+:root[data-tema="escuro"] {
+  --fundo: #1f181c;
+  --card: #151013;
+  --texto: #f7e8ee;
+
+  --texto-suave: color-mix(in srgb, var(--texto) 66%, var(--fundo));
+  --superficie: color-mix(in srgb, var(--texto) 5%, var(--card));
+  --borda: color-mix(in srgb, var(--rosa) 24%, #2c2328);
+  --borda-hover: color-mix(in srgb, var(--rosa) 55%, #2c2328);
+  --selecionado: color-mix(in srgb, var(--rosa) 16%, var(--card));
+  --brilho: color-mix(in srgb, var(--rosa) 18%, transparent);
+  --coracao-vazio: color-mix(in srgb, var(--rosa) 22%, #3a2f35);
+  --desabilitado: color-mix(in srgb, var(--rosa) 30%, var(--card));
+  --secundario: #2a2126;
+  --secundario-hover: #382a31;
+  --vidro: rgba(36, 27, 32, .88);
+
+  --sombra: 0 0 64px -14px color-mix(in srgb, var(--rosa) 45%, transparent),
+            0 24px 50px -24px rgba(0, 0, 0, .8);
+
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -39,8 +74,8 @@ body {
   font-family: var(--fonte-texto);
   color: var(--texto);
   background:
-    radial-gradient(1200px 600px at 10% -10%, var(--rosa-clara), transparent 60%),
-    radial-gradient(900px 500px at 110% 110%, var(--rosa-clara), transparent 55%),
+    radial-gradient(1200px 600px at 10% -10%, var(--brilho), transparent 60%),
+    radial-gradient(900px 500px at 110% 110%, var(--brilho), transparent 55%),
     var(--fundo);
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
@@ -85,7 +120,7 @@ body {
 }
 .progresso[hidden] { display: none; }
 .progresso span {
-  color: color-mix(in srgb, var(--rosa-clara) 80%, #ddd);
+  color: var(--coracao-vazio);
   transition: color .3s;
 }
 .progresso span.cheio { color: var(--rosa); }
@@ -196,7 +231,8 @@ body {
 .opcao-card:focus-visible,
 .opcao-periodo:focus-visible,
 .link:focus-visible,
-.voltar:focus-visible {
+.voltar:focus-visible,
+.tema:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--rosa) 45%, transparent);
   outline-offset: 3px;
 }
@@ -208,16 +244,16 @@ body {
 }
 .botao-principal:hover { background: var(--rosa-escura); }
 .botao-principal:disabled {
-  background: color-mix(in srgb, var(--rosa) 35%, white);
+  background: var(--desabilitado);
   box-shadow: none;
   cursor: not-allowed;
 }
 
 .botao-secundario {
-  background: color-mix(in srgb, var(--rosa-clara) 45%, white);
+  background: var(--secundario);
   color: var(--texto);
 }
-.botao-secundario:hover { background: color-mix(in srgb, var(--rosa-clara) 75%, white); }
+.botao-secundario:hover { background: var(--secundario-hover); }
 
 /* o "Sim" cresce de verdade (fonte + espaçamento), então o card cresce junto */
 .botao-sim {
@@ -241,7 +277,7 @@ body {
   min-height: 0;
   padding: 7px 13px;
   color: var(--texto-suave);
-  background: rgba(255, 255, 255, .85);
+  background: var(--vidro);
   border: 1px solid var(--borda);
   box-shadow: 0 4px 12px -6px rgba(0, 0, 0, .2);
   opacity: .85;
@@ -332,7 +368,7 @@ body {
   transition: border-color .2s, background-color .2s;
 }
 .opcao-periodo span { font-size: 1.2rem; line-height: 1; }
-.opcao-periodo:hover { border-color: color-mix(in srgb, var(--rosa) 40%, white); }
+.opcao-periodo:hover { border-color: var(--borda-hover); }
 .opcao-periodo[aria-pressed="true"] { border-color: var(--rosa); background: var(--selecionado); }
 
 .rotulo-exato {
@@ -371,7 +407,7 @@ body {
   transition: border-color .2s, background-color .2s, transform .15s, box-shadow .2s;
 }
 .opcao-card .emoji { font-size: 1.9rem; line-height: 1; }
-.opcao-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--rosa) 40%, white); }
+.opcao-card:hover { transform: translateY(-2px); border-color: var(--borda-hover); }
 .opcao-card[aria-pressed="true"] {
   border-color: var(--rosa);
   background: var(--selecionado);
@@ -450,8 +486,58 @@ body {
 .credito a:hover,
 .credito a:focus-visible {
   color: var(--rosa);
-  background: rgba(255, 255, 255, .7);
+  background: var(--vidro);
   outline: none;
+}
+
+/* ---------- botão de tema (canto de cima) ---------- */
+.tema {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 40;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--rosa);
+  background: var(--vidro);
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--rosa) 70%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .2s, border-color .2s, background-color .2s;
+}
+.tema[hidden] { display: none; }
+.tema:hover { transform: scale(1.07); border-color: var(--borda-hover); }
+.tema:active { transform: scale(.92); }
+.tema svg {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), opacity .25s;
+}
+/* no claro aparece a lua (vai pro escuro); no escuro aparece o sol */
+:root[data-tema="escuro"] .tema .lua,
+:root:not([data-tema="escuro"]) .tema .sol {
+  opacity: 0;
+  transform: rotate(-100deg) scale(.4);
+}
+
+/* troca de tema: o tema novo se espalha num círculo a partir do botão */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* ---------- efeitos ---------- */
@@ -471,7 +557,7 @@ body {
   max-width: calc(100% - 32px);
   padding: 12px 20px;
   font-weight: 700;
-  color: #fff;
+  color: var(--fundo);
   background: var(--texto);
   border-radius: 999px;
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .4);
@@ -498,4 +584,5 @@ body {
   .coracoes span { animation: none; bottom: auto; top: var(--y, 50%); }
   .midia-emoji { animation: none; }
   .botao-nao.fugindo { transition: none; }
+  .tema svg { transition: opacity .2s; }
 }

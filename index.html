@@ -8,6 +8,17 @@
   <meta name="author" content="Braguinha (github.com/RyanBragajr)">
   <meta name="theme-color" content="#fff5f8">
 
+  <!-- aplica o tema (claro/escuro) antes de desenhar a página, pra não piscar:
+       primeiro a escolha salva no botão, senão o tema do celular -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("convite-tema"); } catch (e) {}
+      if (t !== "claro" && t !== "escuro") t = matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      document.documentElement.setAttribute("data-tema", t);
+    })();
+  </script>
+
   <!-- Prévia do link no WhatsApp/Instagram (a imagem precisa de URL completa) -->
   <meta property="og:title" content="Tenho uma pergunta pra você 💌">
   <meta property="og:description" content="Abre aí 👀">
@@ -24,6 +35,12 @@
 <body>
   <!-- corações flutuando no fundo -->
   <div class="coracoes" aria-hidden="true"></div>
+
+  <!-- botão claro/escuro -->
+  <button class="tema" id="tema" type="button" hidden>
+    <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  </button>
 
   <main class="palco">
     <div class="progresso" id="progresso" role="img" hidden></div>

@@ -412,9 +412,12 @@
         margem + Math.random() * Math.max(0, innerHeight - h - margem * 2),
       ];
       const longeDoDedo = (x, y) => Math.hypot(x + w / 2 - ponteiro.x, y + h / 2 - ponteiro.y) >= 170;
-      const evitarCard = [card.getBoundingClientRect()];
+      const botaoTema = $("#tema");
+      const evitarSempre = botaoTema && !botaoTema.hidden ? [botaoTema.getBoundingClientRect()] : [];
+      const evitarCard = [card.getBoundingClientRect(), ...evitarSempre];
       const evitarTextos = [sim, ...card.querySelectorAll(".titulo, .texto, .provocacao, .etiqueta, .midia-emoji, .midia-img")]
-        .map((el) => el.getBoundingClientRect());
+        .map((el) => el.getBoundingClientRect())
+        .concat(evitarSempre);
 
       let pos = null;
       for (const evitar of [evitarCard, evitarTextos]) {
@@ -659,14 +662,97 @@
   // ---------------------------------------------------------------
   //  Início
   // ---------------------------------------------------------------
+  // As cores do config.js viram variáveis de CSS. As do modo escuro
+  // só valem quando o <html> está com data-tema="escuro".
   function aplicarCores() {
-    const raiz = document.documentElement.style;
     const c = C.cores || {};
-    if (c.principal) raiz.setProperty("--rosa", c.principal);
-    if (c.clara) raiz.setProperty("--rosa-clara", c.clara);
-    if (c.fundo) raiz.setProperty("--fundo", c.fundo);
-    if (c.texto) raiz.setProperty("--texto", c.texto);
-    $('meta[name="theme-color"]')?.setAttribute("content", c.fundo || "#fff5f8");
+    const e = C.tema?.escuro || {};
+    const bloco = (seletor, vars) => {
+      const linhas = Object.entries(vars).filter(([, v]) => v).map(([k, v]) => `${k}: ${v};`);
+      return linhas.length ? `${seletor} { ${linhas.join(" ")} }\n` : "";
+    };
+    const css =
+      bloco(":root", { "--rosa": c.principal, "--rosa-clara": c.clara, "--fundo": c.fundo, "--texto": c.texto }) +
+      bloco(':root[data-tema="escuro"]', { "--fundo": e.fundo, "--card": e.card, "--texto": e.texto });
+    if (!css) return;
+    const estilo = document.createElement("style");
+    estilo.textContent = css;
+    document.head.appendChild(estilo);
+  }
+
+  // ---------------------------------------------------------------
+  //  Tema claro / escuro
+  //  O index.html já aplica o tema certo antes de desenhar a página;
+  //  aqui ficam o botão e a troca animada.
+  // ---------------------------------------------------------------
+  const CHAVE_TEMA = "convite-tema";
+  const sistemaEscuro = matchMedia("(prefers-color-scheme: dark)");
+
+  const temaSalvo = () => {
+    try {
+      const t = localStorage.getItem(CHAVE_TEMA);
+      return t === "claro" || t === "escuro" ? t : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const temaAtual = () => (document.documentElement.dataset.tema === "escuro" ? "escuro" : "claro");
+
+  function aplicarTema(tema) {
+    document.documentElement.dataset.tema = tema;
+    const botao = $("#tema");
+    if (botao) {
+      const rotulo = tema === "escuro" ? "Mudar para o modo claro" : "Mudar para o modo escuro";
+      botao.setAttribute("aria-label", rotulo);
+      botao.title = rotulo;
+    }
+    // cor da barra do navegador no celular acompanha o fundo
+    const fundo = getComputedStyle(document.documentElement).getPropertyValue("--fundo").trim();
+    $('meta[name="theme-color"]')?.setAttribute("content", fundo || "#fff5f8");
+  }
+
+  // troca o tema com um círculo que se espalha a partir do botão
+  function trocarTema(botao) {
+    const novo = temaAtual() === "escuro" ? "claro" : "escuro";
+    try {
+      localStorage.setItem(CHAVE_TEMA, novo);
+    } catch {}
+    if (reduzMovimento || !document.startViewTransition) return aplicarTema(novo);
+
+    const r = botao.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const transicao = document.startViewTransition(() => aplicarTema(novo));
+    transicao.ready
+      .then(() =>
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${raio}px at ${x}px ${y}px)`] },
+          { duration: 650, easing: "cubic-bezier(.4, 0, .2, 1)", pseudoElement: "::view-transition-new(root)" }
+        )
+      )
+      .catch(() => {});
+  }
+
+  function prepararTema() {
+    const cfg = C.tema || {};
+    const salvo = temaSalvo();
+    const padrao = cfg.padrao === "claro" || cfg.padrao === "escuro" ? cfg.padrao : null;
+    aplicarTema(salvo || padrao || (sistemaEscuro.matches ? "escuro" : "claro"));
+
+    // no "auto", se o celular mudar de tema com a página aberta, acompanha
+    if (!salvo && !padrao) {
+      sistemaEscuro.addEventListener?.("change", (ev) => {
+        if (!temaSalvo()) aplicarTema(ev.matches ? "escuro" : "claro");
+      });
+    }
+
+    const botao = $("#tema");
+    if (botao && cfg.botao !== false) {
+      botao.hidden = false;
+      botao.addEventListener("click", () => trocarTema(botao));
+    }
   }
 
   function mostrarCredito() {
@@ -680,6 +766,7 @@
 
   if (C.tituloAba) document.title = C.tituloAba;
   aplicarCores();
+  prepararTema();
   mostrarCredito();
   coracoesDeFundo();
   irPara(0);
