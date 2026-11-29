@@ -10,6 +10,10 @@
 
 🔗 **https://ryanbragajr.github.io/convite-romantico/**
 
+![Todos os direitos reservados](https://img.shields.io/badge/©%202026%20Braguinha-todos%20os%20direitos%20reservados-4a2b38?style=flat-square)
+
+> 🔒 **Projeto pessoal.** O código está público só pra visualização: usar, copiar ou modificar só com autorização do autor.
+
 <br>
 
 <img src="docs/01-pergunta.jpg" width="200" alt="Pergunta com o botão Não fugindo">&nbsp;
@@ -90,7 +94,7 @@ Tudo que aparece na tela fica em **[`js/config.js`](js/config.js)**. Não precis
 | Só uma escolha em vez de várias | `multiplo: false` |
 | Desligar uma tela inteira | `ativa: false` |
 | Mensagem que chega no WhatsApp | `final.mensagem` |
-| Crédito no rodapé | `credito` (se reaproveitar, mantém os créditos 🙏) |
+| Crédito e direitos autorais no rodapé | `credito` |
 
 **Foto ou GIF no lugar do emoji:** coloque o arquivo em `img/` e preencha `imagem: "img/arquivo.gif"` na tela que quiser.
 
@@ -140,13 +144,16 @@ Feito a partir da engenharia reversa de 8 vídeos do TikTok no estilo *"POV: dei
 
 ---
 
-## 📜 Créditos
+## 📜 Direitos autorais
 
 Criado por **Braguinha** ([@RyanBragajr](https://github.com/RyanBragajr)).
 
-Quer usar pra chamar alguém pra sair? Pode e deve 😄 Só **mantenha os créditos**: o rodapé *"feito com 💖 por Braguinha"* no site e o arquivo [LICENSE](LICENSE). E se der certo, me conta! 💌
+Este é um **projeto pessoal** e **todos os direitos são reservados**. O código está público só pra visualização: **não é permitido usar este site (ou uma cópia dele) pra convidar outras pessoas, nem copiar, modificar ou publicar o código sem a minha autorização**. Os detalhes estão no [LICENSE](LICENSE).
+
+Quer usar alguma coisa daqui? Fale comigo pelo [GitHub](https://github.com/RyanBragajr) antes 🙏
 
 <div align="center">
 <br>
-Feito com 💖 por <a href="https://github.com/RyanBragajr"><b>Braguinha</b></a>
+Feito com 💖 por <a href="https://github.com/RyanBragajr"><b>Braguinha</b></a><br>
+<sub>© 2026 Braguinha · Todos os direitos reservados</sub>
 </div>

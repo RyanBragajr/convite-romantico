@@ -1,5 +1,8 @@
 // =====================================================================
 //  CONFIGURAÇÃO DO CONVITE
+//  © 2026 Braguinha (github.com/RyanBragajr). Todos os direitos reservados.
+//  Uso, cópia ou modificação só com autorização do autor.
+//
 //  Tudo que dá pra personalizar (textos, opções, cores, WhatsApp) está
 //  aqui. Você não precisa mexer no app.js para mudar o conteúdo.
 //
@@ -35,10 +38,11 @@ window.CONFIG = {
   tituloAba: "Tenho uma pergunta pra você 💌",
 
   // Crédito que aparece embaixo do card em todas as telas.
-  // Se você reaproveitar este projeto, mantenha o crédito 🙏
+  // Este projeto é do Braguinha: uso por outras pessoas só com autorização.
   credito: {
     texto: "feito com 💖 por Braguinha",
     link: "https://github.com/RyanBragajr",
+    direitos: "© 2026 Braguinha · todos os direitos reservados",
   },
 
   // ---- Cores --------------------------------------------------------

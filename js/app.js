@@ -1,5 +1,8 @@
 // =====================================================================
 //  Convite pra sair: lógica
+//  © 2026 Braguinha (github.com/RyanBragajr). Todos os direitos reservados.
+//  Uso, cópia ou modificação só com autorização do autor.
+//
 //  O conteúdo vem do config.js. Aqui fica só o funcionamento:
 //  telas, botão "Não" fugindo, escolhas, resumo e WhatsApp.
 // =====================================================================
@@ -760,7 +763,9 @@
     const el = $("#credito");
     if (!el || !cr?.texto) return;
     const texto = esc(preencher(cr.texto));
-    el.innerHTML = cr.link ? `<a href="${esc(cr.link)}" target="_blank" rel="noopener">${texto}</a>` : texto;
+    el.innerHTML =
+      (cr.link ? `<a href="${esc(cr.link)}" target="_blank" rel="noopener">${texto}</a>` : texto) +
+      (cr.direitos ? `<small class="direitos">${esc(cr.direitos)}</small>` : "");
     el.hidden = false;
   }
 

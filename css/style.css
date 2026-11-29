@@ -483,6 +483,12 @@ body {
   border-radius: 999px;
   transition: color .2s, background-color .2s;
 }
+.credito .direitos {
+  display: block;
+  margin-top: 2px;
+  font-size: .72rem;
+  opacity: .8;
+}
 .credito a:hover,
 .credito a:focus-visible {
   color: var(--rosa);
