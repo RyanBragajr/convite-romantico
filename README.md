@@ -145,14 +145,14 @@ Feito a partir da engenharia reversa de 8 vídeos do TikTok no estilo *"POV: dei
 
 ## 📜 Direitos autorais
 
-Criado por **Braguinha** ([@RyanBragajr](https://github.com/RyanBragajr)).
+Criado por **Braguinha** ([@RyanBragaJr](https://github.com/RyanBragaJr)).
 
 Este é um **projeto pessoal** e **todos os direitos são reservados**. O código está público só pra visualização: **não é permitido usar este site (ou uma cópia dele) pra convidar outras pessoas, nem copiar, modificar ou publicar o código sem a minha autorização**. Os detalhes estão no [LICENSE](LICENSE).
 
-Quer usar alguma coisa daqui? Fale comigo pelo [GitHub](https://github.com/RyanBragajr) antes 🙏
+Quer usar alguma coisa daqui? Fale comigo pelo [GitHub](https://github.com/RyanBragaJr) antes 🙏
 
 <div align="center">
 <br>
-Feito com 💖 por <a href="https://github.com/RyanBragajr"><b>Braguinha</b></a><br>
+Feito com 💖 por <a href="https://github.com/RyanBragaJr"><b>Braguinha</b></a><br>
 <sub>© 2026 Braguinha · Todos os direitos reservados</sub>
 </div>
